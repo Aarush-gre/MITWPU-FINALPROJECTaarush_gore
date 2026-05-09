@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Particle Nexus - 3D Interactive Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-screen">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">INITIALIZING PARTICLES...</div>
+    </div>
+
+    <!-- WebGL Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- UI Panel -->
+    <div id="ui-panel">
+        <header>
+            <h1>PARTICLE <span>NEXUS</span></h1>
+        </header>
+
+        <div class="controls-section">
+            <h3>TEMPLATES</h3>
+            <div class="modes-grid">
+                <button class="mode-btn active" data-mode="1">1. Moon</button>
+                <button class="mode-btn" data-mode="2">2. Stars</button>
+                <button class="mode-btn" data-mode="3">3. Fireworks</button>
+                <button class="mode-btn" data-mode="4">4. Galaxy</button>
+                <button class="mode-btn" data-mode="5">5. Nebula</button>
+                <button class="mode-btn" data-mode="6">6. Black Hole</button>
+                <button class="mode-btn" data-mode="7">7. Abstract</button>
+            </div>
+        </div>
+
+        <div class="controls-section">
+            <h3>CONTROLS</h3>
+            <div class="slider-container">
+                <label for="intensity-slider">Bloom Intensity</label>
+                <input type="range" id="intensity-slider" min="0" max="3" step="0.1" value="1.5">
+            </div>
+        </div>
+
+        <div class="system-controls">
+            <button id="btn-audio" class="sys-btn">Music (M)</button>
+            <button id="btn-fullscreen" class="sys-btn">Fullscreen (F)</button>
+            <button id="btn-reset" class="sys-btn">Reset (Space)</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements (Using Public CDNs) -->
+    <audio id="bgm" loop preload="auto" src="https://actions.google.com/sounds/v1/science_fiction/spaceship_interior.ogg"></audio>
+    <audio id="sfx-burst" preload="auto" src="https://actions.google.com/sounds/v1/science_fiction/laser_pew.ogg"></audio>
+    <audio id="sfx-mode" preload="auto" src="https://actions.google.com/sounds/v1/science_fiction/sci_fi_door_open.ogg"></audio>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
